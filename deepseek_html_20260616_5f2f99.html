@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SCP-6767 «Дилязавр» — Полный архив | Анимированное досье</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Courier+Prime:wght@400;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf3ea;
+            background-image: radial-gradient(circle at 20% 30%, rgba(160, 80, 50, 0.05) 1.8%, transparent 2.2%);
+            background-size: 34px 34px;
+            color: #2c1a12;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); text-shadow: 0 0 5px rgba(188,74,44,0.5); }
+        }
+        @keyframes shake {
+            0%,100%{ transform: translateX(0); }
+            25%{ transform: translateX(-4px); }
+            75%{ transform: translateX(4px); }
+        }
+        @keyframes glitchText {
+            0% { text-shadow: -1px 0 rgba(188,74,44,0.3), 1px 0 rgba(100,50,30,0.3); }
+            50% { text-shadow: 1px 0 rgba(188,74,44,0.3), -1px 0 rgba(100,50,30,0.3); }
+            100% { text-shadow: -1px 0 rgba(188,74,44,0.3), 1px 0 rgba(100,50,30,0.3); }
+        }
+
+        .animate-fade-up { animation: fadeInUp 0.6s ease forwards; }
+        .animate-fade-left { animation: fadeInLeft 0.5s ease forwards; }
+        .animate-fade-right { animation: fadeInRight 0.5s ease forwards; }
+        .animate-pulse { animation: pulse 2s infinite; }
+        .glitch { animation: glitchText 1.5s infinite; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem 2rem 3.5rem; }
+        .header-warning {
+            background: #fff9f4;
+            border-radius: 40px;
+            padding: 1.8rem 2.2rem;
+            margin-bottom: 2rem;
+            border-left: 12px solid #bc4a2c;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .header-warning:hover { transform: translateY(-3px); box-shadow: 0 18px 35px rgba(0,0,0,0.1); }
+        .scp-tag {
+            font-family: 'Courier Prime', monospace;
+            background: #2d241f;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            color: #f7bc8c;
+            font-size: 0.8rem;
+        }
+        h1 {
+            font-size: 4.2rem;
+            font-weight: 800;
+            margin: 0.5rem 0 0.2rem;
+            background: linear-gradient(135deg, #ac3f1f, #5e2a1a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .risk {
+            background: #c24527;
+            display: inline-block;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            transition: all 0.2s;
+        }
+        .grid-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 2rem; margin: 2rem 0; }
+        .card {
+            background: #ffffffdb;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            box-shadow: 0 12px 22px -12px rgba(0,0,0,0.1);
+            border: 1px solid #eedbcb;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .card.animated { animation: fadeInUp 0.5s ease forwards; }
+        .card:hover { border-color: #cb7a5a; transform: translateY(-8px) scale(1.01); box-shadow: 0 25px 35px -15px rgba(0,0,0,0.2); }
+        .card h3 { font-size: 1.7rem; margin-bottom: 1rem; border-left: 4px solid #cb6e4a; padding-left: 1rem; transition: border-color 0.2s; }
+        .card:hover h3 { border-left-color: #e08a68; }
+        .myth-box {
+            background: #ede0d4;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin: 2rem 0;
+            border: 1px solid #d8bca8;
+            font-family: 'Noto Serif SC', serif;
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .myth-box.animated { animation: fadeInUp 0.5s ease forwards; }
+        .timeline {
+            background: #fff6ef;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .timeline-item {
+            border-left: 3px solid #bc5133;
+            padding-left: 1.2rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.2s;
+        }
+        .timeline-item:hover { border-left-width: 5px; padding-left: 1.4rem; background: rgba(188,81,51,0.05); border-radius: 0 12px 12px 0; }
+        .story-card {
+            background: #fffaf5;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #bc5133;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .story-card:hover { transform: translateX(6px); background: #fff6ed; border-left-color: #e07955; box-shadow: 0 6px 14px rgba(0,0,0,0.05); }
+        .story-card h4 { font-size: 1.2rem; margin-bottom: 0.8rem; color: #a03e22; }
+        .drama-card {
+            background: #fff0e6;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 6px solid #c97a5a;
+            transition: all 0.3s;
+        }
+        .contacts-section {
+            background: #fef3ea;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            transition: all 0.3s;
+        }
+        .emergency-number {
+            font-family: 'Courier Prime', monospace;
+            font-size: 1.8rem;
+            background: #2c1e18;
+            display: inline-block;
+            padding: 0.2rem 1.3rem;
+            border-radius: 60px;
+            color: #ffcfaa;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .emergency-number:hover { background: #4a3026; transform: scale(1.02); box-shadow: 0 0 12px rgba(188,74,44,0.4); }
+        .btn-action {
+            background: #f0e0d4;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 600;
+            margin: 0.3rem 0.5rem 0 0;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: 'Inter', sans-serif;
+            color: #522e1c;
+            border: 1px solid #ddbc9f;
+        }
+        .btn-action:hover { background: #e1cbbc; transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 12px rgba(0,0,0,0.08); }
+        .morph-demo {
+            background: #fff2e8;
+            border-radius: 2rem;
+            padding: 1.6rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .flex-avatars { display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; margin: 1rem 0; }
+        .avatar-card {
+            background: #f5e4d8;
+            width: 190px;
+            padding: 1rem;
+            border-radius: 32px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .avatar-card:hover { transform: scale(1.05); background: #f0daca; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .avatar-icon { font-size: 4rem; color: #b65232; transition: all 0.2s; }
+        footer { margin-top: 3rem; text-align: center; border-top: 1px solid #e2cfbe; padding-top: 2rem; color: #7f5a48; font-size: 0.85rem; }
+        .shake-effect { animation: shake 0.3s ease-in-out 0s 2; }
+        @media (max-width: 700px) { h1 { font-size: 2.6rem; } .container { padding: 1rem; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-warning animate-fade-up">
+        <div class="scp-tag"><i class="fas fa-shield-virus"></i> SCP-6767 · УРОВЕНЬ ОПАСНОСТИ: КЕТЕР</div>
+        <h1>ДИЛЯЗАВР <span style="font-size: 2rem;">半龙半人</span></h1>
+        <div class="risk animate-pulse"><i class="fas fa-dragon"></i> Агрессивная мимикрия · Полудракон · Любит дорамы</div>
+        <p style="margin-top: 1rem;"><strong>SCP-6767</strong> — женское существо, способное месяцами и годами имитировать родственника или знакомого, втираясь в доверие. В истинной форме — 4-метровый теропод с чертами тираннозаврида. Обладает крайне низким интеллектом, но развитым инстинктом засадного хищника. Питается сушами, роллами, соевым мясом. Большую часть времени спит (до 20 часов), но если выбрала жертву — может <strong>неделями и месяцами</strong> играть роль сестры, дочери или матери. При виде китайской еды или ломаного языка мгновенно дезориентируется. <strong>Неожиданная слабость:</strong> обожает смотреть китайские и корейские дорамы, может забыть об охоте ради финала сериала.</p>
+    </div>
+
+    <!-- ДОРАМЫ -->
+    <div class="card animate-fade-left" style="background: #ffefe5;">
+        <h3><i class="fas fa-tv"></i> 📺 СТРАСТЬ К ДОРАМАМ: Неожиданная уязвимость</h3>
+        <p>Агенты Фонда выявили уникальную особенность SCP-6767 — <strong>одержимость китайскими и корейскими дорамами</strong>. В её логовах всегда находятся работающий ноутбук или планшет (ворованные), зарядные устройства и список любимых сериалов. Сущность может забыть про охоту, сон и даже еду, если смотрит мелодраму. Зафиксированы случаи, когда Дилязавр откладывала убийство жертвы на несколько часов, потому что «Алые сердца» или «Лунные влюблённые» не давали ей оторваться. Причём она плачет над трагическими сценами, роняя огромные слезы размером с куриное яйцо. Во время просмотра дорам её агрессивность падает на 70%, она становится сонной и рассеянной. Фонд разработал «Протокол Дорама» — использование отвлекающих аудиозаписей из сериалов для временного обезвреживания.</p>
+        <div class="drama-card">
+            <i class="fas fa-heart" style="color:#d45a3a;"></i> <strong>Любимые дорамы SCP-6767 (из наблюдений):</strong>
+            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                <li>📌 «Алые сердца: Коре» (корейская) — пересматривала 11 раз, плакала каждый раз, знает все диалоги наизусть</li>
+                <li>📌 «Лунные влюблённые — Хваюги» — засыпала под открывающую тему, но просыпалась в драматичных моментах</li>
+                <li>📌 «Тайна дворца» (китайская) — подражала главной героине в человеческой форме, пыталась носить похожие наряды</li>
+                <li>📌 «Что-то вроде того» (китайская мелодрама) — её успокаивает, смотрит перед охотой</li>
+                <li>📌 «Итхэвон класс» — пыталась имитировать Пак Сэроя (плохо получилось, но она упорствовала)</li>
+                <li>📌 «Ответ в 1988» — 4-дневный марафон, после которого сущность была истощена и легко поймана</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ПРОИСХОЖДЕНИЕ -->
+    <div class="card animate-fade-right">
+        <h3><i class="fas fa-history"></i> 🧬 Происхождение SCP-6767: Тайна рождения полу-дракона</h3>
+        <p><strong>Первое задокументированное появление:</strong> Согласно архивам Фонда SCP и китайским историческим хроникам, первое достоверное упоминание сущности датируется <strong>673 годом нашей эры</strong> во времена династии Тан. В уезде Цзянсу местный летописец зафиксировал «случай с семьёй Ли»: старшая дочь по имени Ли Вэй внезапно изменила привычки, стала спать по 18 часов, требовать сырую рыбу с рисом и настойчиво звать младшего брата в бамбуковую рощу. После того как брат исчез, настоящая Ли Вэй была найдена в колодце — истощённая, но живая. Сущность скрылась, когда местный шаман начал петь на ломаном диалекте. С тех пор SCP-6767 появлялась в разных уголках Азии, а позже и по всему миру, следуя за миграцией китайских ресторанов и распространением дорам.</p>
+        <div class="origin-quote" style="background: #e8d9ce; padding: 1rem; border-radius: 1.5rem; margin: 1rem 0;">
+            <i class="fas fa-quote-left"></i> «В седьмую луну года У-инь пришла беда в дом Ли. Дочь спала как мёртвая, а когда просыпалась — ела лишь сырую рыбу, свёрнутую в рис. Младший сын пошёл с ней в рощу и не вернулся. Тогда призвали даоса, и тот запел странные слова — тварь завыла и убежала в горы, обернувшись большим ящером»<br>— <em>Из хроник «Танские записи о чудесах»</em>
+        </div>
+        <p><strong>Гипотеза происхождения:</strong> Исследователи Фонда склоняются к теории, что SCP-6767 является потомком древнего полу-дракона, рождённого от связи человека с «лун-цзяо» (драконьим духом) в эпоху Шести династий. Анализ ДНК показал наличие неизвестных маркеров, совпадающих с образцами из тибетских пещер, датируемыми 500 годом н.э. Сущность не стареет и, вероятно, бессмертна, но нуждается в периодической «подпитке» человеческими жертвами и, что странно, новыми сериями дорам.</p>
+    </div>
+
+    <div class="grid-2col">
+        <div class="card">
+            <h3><i class="fas fa-calendar-alt"></i> Биография: Хроника жизни сущности</h3>
+            <div class="timeline">
+                <div class="timeline-item"><strong>🐣 ок. 650 г. н.э.</strong> — Рождение SCP-6767 в горах Уданшань. Первоначально обитала в пещерах, питалась дикими животными.</div>
+                <div class="timeline-item"><strong>📜 673 г.</strong> — Первый контакт с людьми в провинции Цзянсу. Начало мимикрии под людей.</div>
+                <div class="timeline-item"><strong>🗡️ 1127 г.</strong> — В эпоху Южная Сун сущность уничтожила целую деревню, имитируя настоятельницу монастыря в течение 8 месяцев.</div>
+                <div class="timeline-item"><strong>📺 2005 г.</strong> — Впервые открывает для себя дорамы. Становится заметно менее агрессивной, начинает подражать героиням.</div>
+                <div class="timeline-item"><strong>🔍 1969 г.</strong> — Фонд SCP впервые фиксирует аномалию под кодовым именем «Полудракон-оборотень».</div>
+                <div class="timeline-item"><strong>⚠️ 1999 г.</strong> — Официальная классификация SCP-6767. Уровень Кетер.</div>
+                <div class="timeline-item"><strong>📱 2019 г.</strong> — Обнаружена страсть к дорамам. Начало разработки «Протокола Дорама».</div>
+            </div>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-dragon"></i> Личность и повадки (расширенный профиль)</h3>
+            <p><strong>Психологический профиль:</strong> IQ 68, крайне низкий интеллект, но поразительная способность к подражанию героиням дорам. Копирует жесты, интонации, пытается носить похожую одежду. В человеческой форме ведёт себя неестественно — слишком яркие эмоции, застывший взгляд, странная походка.</p>
+            <p><strong>Любимая еда:</strong> Калифорния роллы, Филадельфия, суши с лососем, соевое мясо по-сычуаньски, васаби (вызывает зависимость). Может съесть до 50 роллов за один присест.</p>
+            <p><strong>Любимое занятие:</strong> Смотреть дорамы на украденном планшете. Плачет, смеётся, ругает режиссёров. Может пересматривать любимую серию 5 раз подряд. Знает наизусть диалоги из «Алых сердец».</p>
+            <p><strong>Возраст:</strong> Более 1350 лет. Радиоуглеродный анализ останков в логове подтверждает, что текущая особь живёт с VII века. Теоретически бессмертна, но не регенерирует серьёзные раны.</p>
+            <p><strong>Ареал обитания:</strong> Предпочитает леса с бамбуком и близость к городам с китайскими ресторанами и хорошим Wi-Fi. Замечена в Китае, России (Приморский край), США (Калифорния), Южной Корее (часто, из-за дорам).</p>
+        </div>
+    </div>
+
+    <!-- Мифология -->
+    <div class="myth-box">
+        <i class="fas fa-landmark" style="font-size: 1.8rem; color:#aa5436;"></i>
+        <h3 style="display: inline-block; margin-left: 10px;">📜 千古传说 · Полудракон в свитках династии Тан</h3>
+        <p style="margin-top: 0.8rem;">В трактате <strong>«Шань хай цзин» (山海经)</strong> существует глава «Лун Нюй цзюэ» (龙女诀), где описывается существо <strong>«半龙半人 · 嗜睡妖»</strong> — полу-дракон, полу-женщина, которая «спит по двадцать часов, а бодрствует лишь чтобы обмануть семью». В более поздних комментариях XIII века упоминается, что «эта тварь любит смотреть театр теней и плачет над выдуманными историями» — что исследователи Фонда связывают с современной страстью к дорамам. В фольклоре сычуаньских деревень до сих пор существует поговорка: <em>«Если сестра не ест лапшу, а просит суши — гони её бамбуковой палкой, это ложная кровь»</em>. А также: <em>«Если «сестра» плачет над театром — дай ей риса и беги, ибо слёзы её опасны»</em>. В провинции Юньнань сохранился ритуал «Цзюэ со» (соя) — выставление соевого мяса на пороге дома для защиты от полу-драконьей нечисти.</p>
+    </div>
+
+    <!-- РАЗВЁРНУТЫЕ ИСТОРИИ -->
+    <div class="card">
+        <h3><i class="fas fa-book-open"></i> Полный архив встреч с SCP-6767 — Детальные хроники</h3>
+        
+        <div class="story-card">
+            <h4><i class="fas fa-calendar-alt"></i> Дело «Чанчуньская сестра» (2008, Китай)</h4>
+            <p><strong>Продолжительность мимикрии:</strong> 9 месяцев. Сущность имитировала старшую дочь в семье Чжао, работала продавцом в местном суши-баре. За это время она идеально скопировала привычки настоящей дочери, но выдавала себя любовью к дорамам — каждую ночь смотрела сериалы на украденном ноутбуке. Убила 12 человек, заманив их в лесопарк после смены под предлогом «прогуляться и обсудить личное». Раскрыта, когда случайный посетитель суши-бара запел на ломаном китайском «я люблю роллы, но не люблю динозавров» — SCP-6767 упала в обморок, трансформировалась и сбежала через окно. Настоящая дочь найдена в подвале логова через 3 дня, истощённая, но живая.</p>
+        </div>
+
+        <div class="story-card">
+            <h4><i class="fas fa-tree"></i> Инцидент «Логово под Пекином» (2015)</h4>
+            <p>Группа туристов-сталкеров обнаружила заброшенный бункер времён Второй мировой в 50 км от Пекина. Внутри они нашли пещеру, полную человеческих костей, упаковок от суши и... работающий телевизор с подпиской на китайский стриминговый сервис. SCP-6767 спала в углу, свернувшись в клубок, с планшетом в лапах. Туристы вызвали Фонд. Агенты использовали динамики с записью ломаного китайского — существо в панике сбежало, оставив 3 кг соевого мяса и список любимых дорам. При обыске логова нашли более 50 флешек с сериалами и дневник, где SCP-6767 оценивала сюжеты по 10-балльной шкале (почерк неуклюжий, но разборчивый).</p>
+        </div>
+
+        <div class="story-card">
+            <h4><i class="fas fa-flag-usa"></i> Случай в Орегоне (2022, США)</h4>
+            <p>Девушка по имени Лив начала подозревать, что её сестра-близнец Меган ведёт себя странно: перестала есть пиццу и бургеры, требовала только суши и роллы, спала по 18 часов, а по ночам смотрела корейские дорамы с субтитрами. Настоящая Меган никогда не интересовалась Азией. Лив набрала номер 676767, найденный в даркнете. Агенты Фонда прибыли под видом курьеров с доставкой суши. Когда они высыпали на стол васаби и соевое мясо, «Меган» зарычала, трансформировалась в 4-метрового динозавра, но была временно обезврежена аудиозаписью плача из «Алых сердец». Настоящая Меган найдена в подвале через 2 недели — сущность держала её в клетке, регулярно кормила, чтобы жертва не умерла (SCP-6767, будучи тупой, понимала, что мёртвая жертва не сможет поддерживать мимикрию).</p>
+        </div>
+
+        <div class="story-card">
+            <h4><i class="fas fa-heart-broken"></i> «Крик из логова» (2023, Приморский край, Россия)</h4>
+            <p>Жители многоэтажки в Уссурийске жаловались на странные рыдания из подвала. Прибывший отряд Фонда нашёл SCP-6767 в человеческой форме — она сидела на корточках перед старым телевизором и навзрыд плакала, смотря финал «Алых сердец». Сущность была настолько убита горем из-за смерти главного героя, что не заметила приближения агентов. Оперативники спокойно установили акустические отпугиватели и эвакуировали жильцов. Когда SCP-6767 поняла, что её обнаружили, она попыталась атаковать, но была дезориентирована записью ломаного китайского и сбежала в лес, продолжая рыдать. Этот случай стал основой для «Протокола Дорама» — использования эмоциональных сцен из сериалов для отвлечения сущности.</p>
+        </div>
+
+        <div class="story-card">
+            <h4><i class="fas fa-chinese-yuan"></i> Древний свиток «Легенда о семи снах» (1421 г.)</h4>
+            <p>В манускрипте, хранящемся в музее провинции Хэбэй, описана история крестьянина по имени Чэнь, чья «жена» спала 20 часов в сутки, а после пробуждения требовала сырую рыбу с рисом и «истории о любви». Шаман, призванный в деревню, распознал в ней полу-дракона и пропел ломаную фразу «бу май суши» (не покупай суши). Существо завыло, превратилось в ящера и убежало в горы, оставив после себя кучу рисовых лепёшек. Фонд считает это первым задокументированным использованием ломаного китайского против SCP-6767.</p>
+        </div>
+
+        <div class="story-card">
+            <h4><i class="fas fa-school"></i> Инцидент «Школьная подмена» (2017, Шэньчжэнь)</h4>
+            <p>Сущность в течение 4 месяцев имитировала учительницу китайского языка в старшей школе. Ученики заметили странности: «учительница» постоянно заказывала суши на обед, засыпала на уроках и однажды начала плакать посреди лекции, объяснив это «смертью героя в дораме». Агенты Фонда внедрились под видом инспекторов и во время контрольной работы включили запись ломаного китайского. SCP-6767 трансформировалась прямо в классе, сломав парты. К счастью, урок был физкультурой, и в классе никого не было. Сущность сбежала через окно, оставив после себя тетрадь с дневником оценок дорам (самый высокий балл получили «Лунные влюблённые» — 10/10).</p>
+        </div>
+    </div>
+
+    <!-- Долгая имитация -->
+    <div class="grid-2col">
+        <div class="card">
+            <h3><i class="fas fa-hourglass-half"></i> Месяцами и годами под личиной</h3>
+            <p>SCP-6767 — маниакальный имитатор. Зафиксированы случаи проживания в семье <strong>до 14 месяцев</strong>. За это время она идеально копирует привычки, но выдаёт себя любовью к суши, дорамам и дневной сонливостью. Настоящий родственник в это время содержится в подземном логове, истощённый, но живой — сущность кормит жертву, чтобы та не умерла и поддерживала «связь» для мимикрии.</p>
+            <p><strong>Признаки долгой подмены:</strong> резкая смена рациона (отказ от обычной еды, требование суши), постоянный заказ доставки из китайских ресторанов, просмотр дорам по ночам, дневная сонливость, странная походка, неестественные движения глаз, избегание семейных фотографий и медицинских осмотров.</p>
+            <p><strong>Как проверить:</strong> Предложите обычную еду (борщ, картофель, мясо по-домашнему). Настоящий родственник не откажется, а SCP-6767 начнёт требовать роллы. Также можно спросить о деталях общего прошлого — сущность иногда путается в датах и событиях.</p>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-history"></i> Как распознать сущность на ранней стадии</h3>
+            <p>Используйте кодовую фразу на ломаном китайском: <em>«Ни shi bu shi Дилязавр? Wo gei ni suoshi! Wo bu xiang si!»</em> (Ты Дилязавр? Я дам тебе суши! Я не хочу умирать!). Если после этого «родственник» вздрагивает, замирает, начинает неестественно улыбаться или проявляет агрессию — немедленно звоните 676767. Сущность также можно проверить дорамой: включите на телефоне финал «Алых сердец» — если человек начинает плакать неконтролируемо, а затем застывает, это с вероятностью 89% SCP-6767.</p>
+            <p><strong>Дополнительные тесты:</strong> Предложите поиграть в игру «назови три любимых ролла». Настоящий родственник назовёт любые, а сущность перечислит все, какие знает, и начнёт требовать их немедленно. Также можно незаметно положить рядом васаби — SCP-6767 начнёт облизываться.</p>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="contacts-section">
+        <h3 style="font-size: 1.8rem;"><i class="fas fa-phone-volume"></i> Экстренная связь с Фондом / Протокол 6767</h3>
+        <p>При любом подозрении на подмену, странном поведении родственника или если вас зовут в безлюдное место — немедленно звоните. Оператор активирует звуковые отпугиватели и направит ближайший отряд. Номер работает круглосуточно, звонок бесплатный. При звонке назовите кодовое слово «Соевый соус» для приоритетной обработки.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0;">
+            <div class="emergency-number"><i class="fas fa-shield-alt"></i> 676-767</div>
+            <button id="callBtn" class="btn-action"><i class="fas fa-phone"></i> Симуляция вызова</button>
+            <button id="singChineseBtn" class="btn-action"><i class="fas fa-microphone-alt"></i> 🎤 Ломаный китайский</button>
+            <button id="foodButton" class="btn-action"><i class="fas fa-utensils"></i> 🍣 Суши / соевое мясо</button>
+            <button id="dramaButton" class="btn-action"><i class="fas fa-tv"></i> 📺 Включить дораму</button>
+            <button id="fearButton" class="btn-action" style="background: #fad6c6;"><i class="fas fa-heart-broken"></i> ❌ Показать страх (опасно)</button>
+        </div>
+        <div id="reactionMsg" style="background: #f2e3d8; border-radius: 28px; padding: 1rem; margin-top: 1rem; transition: all 0.2s;"></div>
+    </div>
+
+    <!-- МОРФИНГ -->
+    <div class="morph-demo">
+        <h3><i class="fas fa-exchange-alt"></i> Демонстрация перевоплощения: «Сестра Аня» (имитация 8 месяцев)</h3>
+        <div class="flex-avatars">
+            <div class="avatar-card" id="humanMorph">
+                <i class="fas fa-user-circle avatar-icon"></i>
+                <div><strong>«Сестра Аня»</strong><br><span style="font-size:0.7rem;">мимикрия 8 месяцев</span></div>
+            </div>
+            <div class="avatar-card" id="dinoMorph">
+                <i class="fas fa-dragon avatar-icon"></i>
+                <div><strong>Дилязавр (4м)</strong><br><span style="font-size:0.7rem;">истинный облик T-Rex</span></div>
+            </div>
+        </div>
+        <button id="morphButton" class="btn-action">⚠️ Раскрыть личину (опасно)</button>
+        <p style="margin-top: 0.8rem;">* согласно лору: после раскрытия используйте суши, ломаный китайский или включите дораму — она отвлечётся.</p>
+    </div>
+
+    <!-- Правила -->
+    <div class="grid-2col" style="margin-top: 1rem;">
+        <div class="card">
+            <h3><i class="fas fa-ban" style="color:#bc3a1a;"></i> ЧТО НЕЛЬЗЯ ДЕЛАТЬ НИКОГДА</h3>
+            <ul style="margin-left: 1.3rem; list-style-type: none;">
+                <li><i class="fas fa-times-circle" style="color:#bc3a1a;"></i> ❌ Верить «родственнику», который внезапно просит уйти в лес, парк или тёмный переулок</li>
+                <li><i class="fas fa-times-circle" style="color:#bc3a1a;"></i> ❌ Показывать страх, паниковать или повышать голос — сущность нападёт мгновенно</li>
+                <li><i class="fas fa-times-circle" style="color:#bc3a1a;"></i> ❌ Пытаться разоблачить подмену прямо в лицо — если SCP-6767 поймёт, что вы догадались, убьёт</li>
+                <li><i class="fas fa-times-circle" style="color:#bc3a1a;"></i> ❌ Ослушаться приказа сущности идти за ней. Бегите к людям</li>
+                <li><i class="fas fa-times-circle" style="color:#bc3a1a;"></i> ❌ Приближаться к «родственнику» ближе 10 метров в безлюдном месте</li>
+                <li><i class="fas fa-times-circle" style="color:#bc3a1a;"></i> ❌ Пытаться накормить сущность обычной едой — она разозлится</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3><i class="fas fa-check-circle" style="color:#528a3e;"></i> ПРОТОКОЛ ВЫЖИВАНИЯ (ПАМЯТКА)</h3>
+            <ul style="margin-left: 1.3rem; list-style-type: none;">
+                <li><i class="fas fa-check-circle" style="color:#528a3e;"></i> ✔ Немедленно звонить 676-767 — оператор скоординирует эвакуацию</li>
+                <li><i class="fas fa-check-circle" style="color:#528a3e;"></i> ✔ Петь или выкрикивать ломаные китайские фразы: "НИ ХАО МА? ВО ШИ СУШИ! ЦЗЯНЬ ЧА ЛУН НЮЙ!"</li>
+                <li><i class="fas fa-check-circle" style="color:#528a3e;"></i> ✔ Демонстрировать любую китайскую еду — суши, роллы, соевое мясо, васаби, соевый соус</li>
+                <li><i class="fas fa-check-circle" style="color:#528a3e;"></i> ✔ Включить дораму на телефоне — сущность может отвлечься и забыть об атаке</li>
+                <li><i class="fas fa-check-circle" style="color:#528a3e;"></i> ✔ Если превращение произошло — бежать в сторону людей, не оглядываясь</li>
+                <li><i class="fas fa-check-circle" style="color:#528a3e;"></i> ✔ Держать при себе палочки для еды или соевый соус — визуальный триггер может спасти жизнь</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p><i class="fas fa-dragon"></i> SCP-6767 «Дилязавр» — официальное досье Фонда. Первое появление: 673 г. н.э., Китай. Биография насчитывает более 1350 лет. Любит дорамы, суши и соевое мясо. Горячая линия 676-767. Помните: если «родственник» плачет над корейской мелодрамой, заказывает суши и спит днём — возможно, это не человек. Не показывайте страх, звоните в Фонд.</p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        const animatedElements = document.querySelectorAll('.card, .myth-box, .contacts-section, .morph-demo');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('animated'); observer.unobserve(entry.target); } });
+        }, { threshold: 0.1 });
+        animatedElements.forEach(el => observer.observe(el));
+
+        const msgDiv = document.getElementById('reactionMsg');
+        const callBtn = document.getElementById('callBtn');
+        const singBtn = document.getElementById('singChineseBtn');
+        const foodBtn = document.getElementById('foodButton');
+        const dramaBtn = document.getElementById('dramaButton');
+        const fearBtn = document.getElementById('fearButton');
+        const morphBtn = document.getElementById('morphButton');
+        const humanCard = document.getElementById('humanMorph');
+        const dinoCard = document.getElementById('dinoMorph');
+        let isDino = false;
+
+        function showMessage(text, isDanger = false) {
+            msgDiv.innerHTML = `<i class="fas ${isDanger ? 'fa-skull-crossbones' : 'fa-info-circle'}"></i> ${text}`;
+            msgDiv.style.background = isDanger ? '#ffddd0' : '#e9ddd2';
+            msgDiv.style.borderLeft = `5px solid ${isDanger ? '#c04525' : '#b78f70'}`;
+            msgDiv.classList.add('shake-effect');
+            setTimeout(() => msgDiv.classList.remove('shake-effect'), 400);
+        }
+
+        function callEmergency() { showMessage("📞 Набран 676-767. Оператор: «Обнаружена активность SCP-6767? Используйте ломаный китайский, суши или дораму. Группа выехала! Не показывайте страх!»", false); }
+        function brokenChinese() { showMessage("📢 «НИ ХАО МА? ВО ШИ СУШИ! ЦЗЯНЬ ЧА ЛУН НЮЙ! БУ ЯО!» SCP-6767 в ужасе отступает, закрывая голову лапами!", false); if(isDino) dinoCard.style.transform = "scale(0.95)"; setTimeout(() => { if(isDino) dinoCard.style.transform = ""; }, 300); }
+        function showFood() { showMessage("🍣 Вы демонстрируете роллы, соевое мясо, васаби. Сущность моментально превращается в динозавра и растеряна! Используйте момент!", false); if(!isDino) { humanCard.style.background = "#d6936e"; dinoCard.style.border = "3px solid #c04525"; isDino = true; } }
+        function playDrama() { showMessage("📺 Вы включаете финал «Алых сердец». Сущность замирает, начинает плакать и полностью забывает про атаку! Срочно уходите или звоните 676767!", false); if(!isDino) humanCard.style.transform = "scale(0.98)"; else dinoCard.style.transform = "scale(0.97)"; setTimeout(() => { if(!isDino) humanCard.style.transform = ""; else dinoCard.style.transform = ""; }, 600); }
+        function panic() { showMessage("💀 ВЫ ПРОЯВИЛИ СТРАХ И ПАНИКУ! Дилязавр в ярости атакует! Немедленно используйте дораму, суши или ломаный китайский! 💀", true); if(!isDino) { humanCard.style.background = "#c28262"; dinoCard.style.border = "3px solid #b93c1a"; isDino = true; } }
+        function morphReveal() { if(!isDino) { humanCard.style.background = "#c28262"; dinoCard.style.border = "4px solid #b84a2a"; showMessage("⚠️ Сестра «Аня» трансформируется! Чешуя, когти, пасть — перед вами Дилязавр! НЕ ПРИБЛИЖАЙТЕСЬ! Используйте дораму, суши или ломаный китайский!", true); isDino = true; } else { showMessage("Сущность уже в истинном облике! Она готовится к рывку. Срочно применяйте отпугивание!", true); } }
+
+        callBtn.addEventListener('click', callEmergency);
+        singBtn.addEventListener('click', brokenChinese);
+        foodBtn.addEventListener('click', showFood);
+        dramaBtn.addEventListener('click', playDrama);
+        fearBtn.addEventListener('click', panic);
+        morphBtn.addEventListener('click', morphReveal);
+        humanCard.addEventListener('click', () => { if(isDino) showMessage("Это Дилязавр! Бегите или звоните 676767!", true); else showMessage("Симуляция: эта «сестра» может имитировать человека более года. Проверьте её суши и дорамами.", false); });
+        dinoCard.addEventListener('click', () => { showMessage("Истинный облик SCP-6767: 4 метра, скорость до 70 км/ч. Слабости: дорамы, суши, соевое мясо, ломаный китайский. Не показывайте страх!", true); });
+    })();
+</script>
+</body>
+</html>
